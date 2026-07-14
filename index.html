@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Analizza le temperature medie mensili di qualsiasi località, anno per anno.">
+  <title>Atlante delle temperature</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Clima, anno per anno</p>
+      <h1>Atlante delle<br>temperature</h1>
+      <p class="intro">Scegli un luogo, due date ricorrenti e un periodo di anni. Confronteremo le medie delle temperature massime e minime giornaliere.</p>
+    </header>
+
+    <form id="analysis-form" class="search-panel">
+      <div class="field place-field">
+        <label for="place">Località</label>
+        <input id="place" name="place" type="search" value="Roma" placeholder="Es. Roma, Milano, Parigi" autocomplete="off" required>
+      </div>
+      <div class="period-fields">
+        <div class="field">
+          <label for="start-date">Dal giorno</label>
+          <div class="date-picker" data-date-picker>
+            <input id="start-date" name="startDate" type="hidden" value="01/07">
+            <button class="date-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">1 luglio <span aria-hidden="true">▦</span></button>
+            <div class="calendar-popover" role="dialog" aria-label="Scegli il giorno iniziale" hidden></div>
+          </div>
+        </div>
+        <span class="year-separator" aria-hidden="true">→</span>
+        <div class="field">
+          <label for="end-date">Al giorno</label>
+          <div class="date-picker" data-date-picker>
+            <input id="end-date" name="endDate" type="hidden" value="31/07">
+            <button class="date-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">31 luglio <span aria-hidden="true">▦</span></button>
+            <div class="calendar-popover" role="dialog" aria-label="Scegli il giorno finale" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="year-fields">
+        <div class="field">
+          <label for="start-year">Dal</label>
+          <input id="start-year" name="startYear" type="number" min="1940" value="1980" required>
+        </div>
+        <span class="year-separator" aria-hidden="true">→</span>
+        <div class="field">
+          <label for="end-year">Al</label>
+          <input id="end-year" name="endYear" type="number" min="1940" required>
+        </div>
+      </div>
+      <button id="submit-button" class="primary-button" type="submit">
+        <span>Analizza</span><span aria-hidden="true">↗</span>
+      </button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="results" class="results" hidden>
+      <div class="result-heading">
+        <div>
+          <p id="result-period" class="eyebrow"></p>
+          <h2 id="result-location"></h2>
+        </div>
+        <p id="data-note" class="data-note"></p>
+      </div>
+
+      <div class="stats" aria-label="Riepilogo">
+        <article class="stat-avg-max"><span>Media massime</span><strong id="avg-max">—</strong></article>
+        <article class="stat-change-max"><span id="change-max-label">Variazione massime</span><strong id="change-max">—</strong></article>
+        <article class="stat-trend-max"><span>Tendenza massime</span><strong id="trend-max">—</strong></article>
+        <article class="stat-avg-min"><span>Media minime</span><strong id="avg-min">—</strong></article>
+        <article class="stat-change-min"><span id="change-min-label">Variazione minime</span><strong id="change-min">—</strong></article>
+        <article class="stat-trend-min"><span>Tendenza minime</span><strong id="trend-min">—</strong></article>
+      </div>
+
+      <div class="chart-header">
+        <div class="legend" aria-hidden="true">
+          <span><i class="max"></i>Massime</span>
+          <span><i class="min"></i>Minime</span>
+          <span><i class="trend"></i>Tendenza</span>
+        </div>
+        <p id="hover-detail">Passa sui punti per vedere i valori</p>
+      </div>
+      <div id="chart" class="chart" role="img" aria-label="Grafico delle temperature medie per anno"></div>
+
+      <details class="table-disclosure">
+        <summary>Mostra tutti i valori</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Anno</th><th>Media massime</th><th>Media minime</th><th>Giorni inclusi</th></tr></thead>
+            <tbody id="data-table"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    Dati storici e geocodifica: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. Le serie sono dati meteorologici modellati e reanalizzati.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
